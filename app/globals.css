@@ -11,69 +11,72 @@
   --color-primary-strong: var(--primary-strong);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary-soft: var(--primary-soft);
+  --color-flame: var(--flame);
+  --color-flame-core: var(--flame-core);
   --color-ring: var(--ring);
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-bad: var(--bad);
 
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-display: var(--font-archivo), var(--font-geist-sans), system-ui, sans-serif;
-  --font-wordmark: var(--font-oswald), var(--font-geist-sans), system-ui, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-wordmark: var(--font-oswald), var(--font-archivo), system-ui, sans-serif;
+  /* O público usa Windows: Cascadia e Consolas já estão no PC, então o código não baixa fonte nenhuma. */
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
 
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+  --radius-4xl: 2.25rem;
 }
 
 /*
- * Tema escuro único. Fundos e cartões iguais ao tema escuro do portfólio;
- * a cor de destaque é a "Nitro" (#7C6CFF), padrão do próprio app, e os selos
- * verde/amarelo/vermelho são os do tema escuro do NITRO HUB.
+ * Tema escuro único, tirado da chama do nitro: azul onde a queima é completa, violeta na ponta (a cor "Nitro" #7C6CFF, a
+ * mesma do app) e amarelo quando a queima falha. Amarelo e vermelho só aparecem para engasgo, risco e cuidado.
  */
 :root {
   color-scheme: dark;
-  --background: oklch(0.09 0 0);
-  --foreground: oklch(0.93 0 0);
-  --card: oklch(0.125 0 0);
-  --muted: oklch(0.165 0 0);
-  --muted-foreground: oklch(0.7 0 0);
-  --border: oklch(1 0 0 / 8%);
+  --background: #08080f;
+  --foreground: #eeeef6;
+  --card: #12121d;
+  --muted: #1c1c2b;
+  --muted-foreground: #a9abc0;
+  --border: rgb(196 200 255 / 11%);
   --primary: #7c6cff;
   /* Fundo dos botões: texto branco com contraste de 5,4:1 */
   --primary-strong: #6150f0;
   --primary-foreground: #ffffff;
   /* Destaque claro para texto pequeno sobre fundos escuros */
-  --primary-soft: #b3a9ff;
-  --ring: var(--primary-soft);
-  --ok: #4ade80;
-  --warn: #fbbf24;
-  --bad: #f87171;
-  --radius: 0.625rem;
+  --primary-soft: #b7aeff;
+  --flame: #63b3ff;
+  --flame-core: #cbe9ff;
+  --ring: var(--flame);
+  --ok: #5fe3a1;
+  --warn: #ffbd4a;
+  --bad: #ff8080;
 }
 
 @layer base {
   * {
     @apply border-border;
-    scrollbar-color: color-mix(in oklch, var(--foreground) 14%, var(--background)) transparent;
+    scrollbar-color: color-mix(in oklch, var(--foreground) 18%, var(--background)) transparent;
     scrollbar-width: thin;
   }
 
   html {
     @apply font-sans;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     @apply bg-background text-foreground;
+    letter-spacing: 0.004em;
   }
 
   ::selection {
-    background: color-mix(in oklch, var(--primary) 45%, transparent);
+    background: color-mix(in oklch, var(--primary) 55%, transparent);
     color: var(--foreground);
   }
 
@@ -88,19 +91,48 @@
   summary::-webkit-details-marker {
     display: none;
   }
+}
 
-  *::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+/*
+ * Tipografia: uma família só (Archivo), que muda de largura como um gás sob pressão. Expandida nos títulos, normal no texto,
+ * estreita nos dados.
+ */
+@utility type-display {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+@utility type-title {
+  font-stretch: 116%;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+@utility type-data {
+  font-stretch: 88%;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vidro escuro: superfície dos painéis e das telas ilustradas. */
+@utility glass {
+  border: 1px solid var(--border);
+  background-color: var(--card);
+  background-image: linear-gradient(165deg, rgb(160 170 255 / 9%), rgb(160 170 255 / 2%) 42%, transparent);
+  box-shadow: inset 0 1px 0 rgb(220 225 255 / 9%);
+}
+
+/* A primeira palavra-imagem da página abre de estreita a expandida, como o gás saindo da garrafa. Cada linha tem altura fixa. */
+@keyframes pressurize {
+  from {
+    font-stretch: 62%;
+    opacity: 0.25;
   }
-  *::-webkit-scrollbar-track {
-    background: transparent;
-  }
-  *::-webkit-scrollbar-thumb {
-    border-radius: 9999px;
-    border: 2px solid transparent;
-    background-clip: padding-box;
-    background-color: color-mix(in oklch, var(--foreground) 14%, var(--background));
+  to {
+    font-stretch: 125%;
+    opacity: 1;
   }
 }
 
@@ -114,33 +146,51 @@
   }
 }
 
+/* Entrada ao rolar, sem JavaScript: onde o navegador não tem animação por rolagem, o conteúdo já nasce no lugar. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @layer utilities {
   .animate-frametime {
     animation: frametime-scroll 9s linear infinite;
   }
+  .animate-pressurize {
+    animation: pressurize 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Alarga a palavra ao passar o ponteiro ou focar o link. */
+  .widen {
+    font-stretch: 100%;
+    transition:
+      font-stretch 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      color 0.2s;
+  }
+  :is(a, button):is(:hover, :focus-visible) .widen {
+    font-stretch: 125%;
+  }
 }
 
-/* Entrada ao rolar (components/ui/reveal.tsx). Sem JavaScript, o <noscript> do layout mostra tudo direto. */
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
-    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.reveal[data-visible="true"] {
-  opacity: 1;
-  transform: none;
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .reveal {
-    opacity: 1;
-    transform: none;
   }
   *,
   *::before,
@@ -148,5 +198,11 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .reveal {
+    animation: none;
   }
 }

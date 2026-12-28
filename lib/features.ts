@@ -24,20 +24,17 @@ import {
 } from "lucide-react";
 
 /**
- * Recursos do NITRO HUB: cada um tem página própria em /recursos/[slug] e aparece no menu Recursos, na página inicial e no
- * sitemap. Fonte: README.md e NOVIDADES.md do app (nada aqui é planejado). Textos com a marcação de `lib/rich-text`.
+ * Recursos do NITRO HUB: cada um tem página própria em /recursos/[slug] e aparece no menu Recursos e no sitemap; os da
+ * página inicial são escolhidos em components/home/goals-section. Fonte: README.md e NOVIDADES.md do app (nada aqui é planejado). Textos com a marcação de `lib/rich-text`.
  */
 export type GroupId = "jogo" | "desempenho" | "sensores" | "diagnostico" | "ferramentas";
-export type MockupId = "game-mode" | "oc-risk" | "phone" | "cpu-sheet";
 
-export type FeatureGroup = { id: GroupId; kicker: string; title: string; intro: string; mockup?: MockupId };
+export type FeatureGroup = { id: GroupId; kicker: string; title: string; intro: string };
 
 export type Feature = {
   slug: string;
   group: GroupId;
   title: string;
-  /** Referência que ajuda a entender ("estilo Afterburner") ou o nome da tela no app. */
-  tag?: string;
   /** Chegou na versão mais recente. */
   isNew?: boolean;
   Icon: LucideIcon;
@@ -61,28 +58,24 @@ export const GROUPS: FeatureGroup[] = [
     kicker: "No jogo",
     title: "Do clique em JOGAR até o resumo da partida",
     intro: "Escolha o jogo e clique em JOGAR: o app prepara o PC. Quando o jogo fecha, tudo volta ao normal e a partida fica registrada.",
-    mockup: "game-mode",
   },
   {
     id: "desempenho",
     kicker: "Desempenho",
     title: "Mais desempenho, com o risco à vista",
     intro: "Nenhum ajuste escondido: cada mudança tem interruptor, explicação e caminho de volta.",
-    mockup: "oc-risk",
   },
   {
     id: "sensores",
     kicker: "Sensores e alertas",
     title: "Temperatura e uso onde você estiver olhando",
     intro: "Os sensores ficam sempre à mão: na janela do app, no ícone perto do relógio e até no celular.",
-    mockup: "phone",
   },
   {
     id: "diagnostico",
     kicker: "Diagnóstico",
     title: "Descubra o que está travando o PC",
     intro: "Quando o jogo engasga ou o PC parece lento, o app aponta a causa provável em vez de mostrar só números.",
-    mockup: "cpu-sheet",
   },
   {
     id: "ferramentas",
@@ -125,7 +118,6 @@ export const FEATURES: Feature[] = [
     slug: "overlay-de-fps",
     group: "jogo",
     title: "Overlay de FPS",
-    tag: "estilo Afterburner",
     Icon: Gauge,
     summary: "FPS, frametime, 1% low e gráfico, mais temperatura, uso e clock da GPU e da CPU por cima do jogo. Sem injetar nada.",
     metaTitle: "Overlay de FPS grátis para Windows (estilo Afterburner)",
@@ -136,7 +128,7 @@ export const FEATURES: Feature[] = [
       { title: "Tudo da GPU e da CPU", text: "Uso, temperatura, clock e consumo, mais VRAM e RAM usadas." },
       { title: "Do seu jeito", text: "Escolha, renomeie e reordene cada item; mude posição, tamanho, fonte, cores e o layout (vertical, horizontal ou detalhado)." },
       { title: "Atalho de teclado", text: "Liga e desliga com um atalho (Ctrl+Shift+O por padrão), sem sair do jogo." },
-      { title: "Seguro com anti-cheat", text: "É uma janela transparente por cima, que ignora cliques. Não toca no processo do jogo." },
+      { title: "Por fora do jogo", text: "É uma janela transparente por cima, que ignora cliques. Não toca no processo do jogo." },
     ],
     steps: ["Abra NITRO JOGOS › Overlay.", "Escolha os itens e o estilo (há um modelo pronto no estilo Afterburner).", "Jogue em **janela sem borda** e use o atalho."],
     note: { kind: "info", title: "Tela cheia exclusiva", text: "Em tela cheia exclusiva o Windows não deixa nenhuma janela por cima. Use o modo janela sem borda do jogo." },
@@ -168,7 +160,6 @@ export const FEATURES: Feature[] = [
     slug: "perfis-compartilhaveis",
     group: "jogo",
     title: "Perfis compartilháveis",
-    tag: ".nitroperfil",
     Icon: Share2,
     summary: "Exporte o perfil de um jogo, o overlay ou a aparência num arquivo e mande para um amigo. Quem importa escolhe o que trazer.",
     metaTitle: "Perfis compartilháveis: mande suas configurações para um amigo",
@@ -192,7 +183,6 @@ export const FEATURES: Feature[] = [
     slug: "overclock",
     group: "desempenho",
     title: "Overclock com áreas de risco",
-    tag: "NITRO OC",
     Icon: Zap,
     summary: "Clock do núcleo e da memória da GPU NVIDIA, limites de energia e verificador de estabilidade, com o risco de cada ajuste marcado.",
     metaTitle: "Overclock de GPU NVIDIA com áreas de risco e teste de estabilidade",
@@ -216,7 +206,6 @@ export const FEATURES: Feature[] = [
     slug: "otimizacao-do-windows",
     group: "desempenho",
     title: "Otimizações do Windows reversíveis",
-    tag: "NITRO OTIMIZA",
     Icon: SlidersHorizontal,
     summary: 'Alto desempenho, Modo de Jogo, Game DVR, HAGS, mouse, core parking e telemetria, cada um com interruptor e "Restaurar originais".',
     metaTitle: "Otimizar Windows 11 e 10 para jogos, com botão de desfazer",
@@ -255,7 +244,6 @@ export const FEATURES: Feature[] = [
     slug: "benchmark-e-stress",
     group: "desempenho",
     title: "Benchmarks e stress test",
-    tag: "NITRO BENCH",
     Icon: ChartColumn,
     summary: "Notas de CPU, GPU, ray tracing, memória e disco, com histórico. O stress test para sozinho se a temperatura passar do limite.",
     metaTitle: "Benchmark e stress test de CPU e GPU grátis",
@@ -317,7 +305,6 @@ export const FEATURES: Feature[] = [
     slug: "espelhar-no-celular",
     group: "sensores",
     title: "Espelhar no celular",
-    tag: "estilo AnyDesk, em casa ou pela internet",
     isNew: true,
     Icon: MonitorSmartphone,
     summary: "Veja a tela do PC no navegador do celular e, se você permitir, use o celular como trackpad e teclado.",
@@ -371,7 +358,6 @@ export const FEATURES: Feature[] = [
     slug: "engasgos-e-gargalo",
     group: "diagnostico",
     title: "Engasgos e gargalo",
-    tag: "estilo LatencyMon",
     Icon: SearchCheck,
     summary: "Descobre qual driver está travando o sistema e se o jogo está limitado pela GPU, pela CPU, pela memória ou pela temperatura.",
     metaTitle: "Por que meu jogo engasga? Detector de gargalo e de engasgos",
@@ -389,7 +375,6 @@ export const FEATURES: Feature[] = [
     slug: "fichas-do-hardware",
     group: "diagnostico",
     title: "Fichas do hardware",
-    tag: "estilo CPU-Z e GPU-Z",
     Icon: Cpu,
     summary: "Ficha do processador e da placa de vídeo, ligação PCIe, saúde dos discos, teste de rede e relatório do PC.",
     metaTitle: "Ficha do processador e da GPU (estilo CPU-Z e GPU-Z)",
@@ -440,7 +425,6 @@ export const FEATURES: Feature[] = [
     slug: "busca-rapida",
     group: "ferramentas",
     title: "Pesquisar tudo",
-    tag: "estilo Everything",
     Icon: Search,
     summary: "Acha qualquer arquivo ou pasta do PC enquanto você digita, até os ocultos, do sistema e temporários. Só liga com a sua permissão.",
     metaTitle: "Achar qualquer arquivo no PC na hora (estilo Everything)",
@@ -559,7 +543,6 @@ export const FEATURES: Feature[] = [
     slug: "nitro-maker",
     group: "ferramentas",
     title: "NITRO MAKER",
-    tag: "Arduino e ESP32",
     Icon: Usb,
     summary: "Limpa portas COM fantasmas e resolve os drivers CH340, CP2102, FTDI e Prolific de placas Arduino e ESP32.",
     metaTitle: "Arduino e ESP32 não aparecem? Drivers CH340, CP2102 e portas COM",

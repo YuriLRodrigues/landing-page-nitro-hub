@@ -12,22 +12,22 @@ const path = FRAME_TIMES_MS.map((ms, i) => {
   return `${i === 0 ? "M" : "L"}${x.toFixed(2)} ${y.toFixed(2)}`;
 }).join(" ");
 
-function Trace() {
+function Trace({ color }: { color: string }) {
   return (
     <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="none" className="h-full w-1/2">
-      <path d={path} fill="none" stroke="var(--color-primary-soft)" strokeWidth={1.25} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
+      <path d={path} fill="none" stroke={color} strokeWidth={1.5} vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
     </svg>
   );
 }
 
 /** Gráfico de frametime do overlay: duas cópias lado a lado correndo para a esquerda (parado com "reduzir movimento"). */
-export function FrametimeGraph({ className }: { className?: string }) {
+export function FrametimeGraph({ className, color = "var(--primary-soft)" }: { className?: string; color?: string }) {
   return (
-    <div className={cn("relative h-[22px] overflow-hidden rounded-sm bg-white/[0.05]", className)}>
+    <div className={cn("relative h-[22px] overflow-hidden rounded-md bg-white/[0.07]", className)}>
       <div className="absolute inset-x-0 top-1/2 h-px bg-white/10" />
       <div className="animate-frametime flex h-full w-[200%]">
-        <Trace />
-        <Trace />
+        <Trace color={color} />
+        <Trace color={color} />
       </div>
     </div>
   );

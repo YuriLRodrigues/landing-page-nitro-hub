@@ -14,8 +14,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: SITE.description,
     start_url: withBasePath("/"),
     display: "browser",
-    background_color: "#050506",
-    theme_color: "#050506",
+    background_color: "#08080f",
+    theme_color: "#08080f",
     icons: [
       { src: withBasePath("/icon-192.png"), sizes: "192x192", type: "image/png", purpose: "maskable" },
       { src: withBasePath("/icon-512.png"), sizes: "512x512", type: "image/png", purpose: "maskable" },

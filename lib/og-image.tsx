@@ -17,6 +17,19 @@ export function ogImage(url: string, alt: string) {
 const logo = await readFile(join(process.cwd(), "public/logo.png"));
 const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
 
+/** O anel de chamas do topo da página, parado: azul na base, violeta na ponta e um engasgo em amarelo. */
+function ringSrc() {
+  const flames = Array.from({ length: 120 }, (_, i) => {
+    const late = i === 38;
+    const length = late ? 78 : 24 + 8 * Math.sin(i * 1.7) + 6 * Math.sin(i * 0.61);
+    const angle = (i / 120) * Math.PI * 2;
+    const at = (r: number) => `${(300 + Math.cos(angle) * r).toFixed(1)} ${(300 + Math.sin(angle) * r).toFixed(1)}`;
+    return `<path d="M${at(200)}L${at(200 + length)}" stroke="${late ? "#ffbd4a" : "url(#g)"}"/>`;
+  });
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="300" cy="300" r="240"><stop offset=".833" stop-color="#cbe9ff"/><stop offset=".88" stop-color="#63b3ff"/><stop offset="1" stop-color="#7c6cff"/></radialGradient></defs><g stroke-width="5.5" stroke-linecap="round">${flames.join("")}</g></svg>`;
+  return `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
+}
+
 type OgImageProps = {
   title: string;
   subtitle: string;
@@ -37,11 +50,12 @@ export function renderOgImage({ title, subtitle, footer, titleSize = 80 }: OgIma
         flexDirection: "column",
         justifyContent: "space-between",
         padding: 72,
-        backgroundColor: "#050506",
-        backgroundImage: "radial-gradient(circle at 88% 0%, rgba(124,108,255,0.5), rgba(5,5,6,0) 58%)",
-        color: "#ededed",
+        backgroundColor: "#08080f",
+        color: "#eeeef6",
       }}
     >
+      {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse só aceita <img> */}
+      <img src={ringSrc()} width={620} height={620} alt="" style={{ position: "absolute", right: -230, top: -230 }} />
       <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse só aceita <img> */}
         <img src={logoSrc} width={84} height={84} alt="" />
@@ -49,14 +63,14 @@ export function renderOgImage({ title, subtitle, footer, titleSize = 80 }: OgIma
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
-        <div style={{ display: "flex", fontSize: titleSize, lineHeight: 1.05, letterSpacing: -2 }}>{title}</div>
-        <div style={{ display: "flex", fontSize: 32, lineHeight: 1.35, color: "#b4b4bc", maxWidth: 980 }}>{subtitle}</div>
+        <div style={{ display: "flex", fontSize: titleSize, lineHeight: 1.05, letterSpacing: -2, maxWidth: 860 }}>{title}</div>
+        <div style={{ display: "flex", fontSize: 32, lineHeight: 1.35, color: "#a9abc0", maxWidth: 940 }}>{subtitle}</div>
       </div>
 
-      <div style={{ display: "flex", gap: 28, fontSize: 28, color: "#b3a9ff" }}>
+      <div style={{ display: "flex", gap: 28, fontSize: 28, color: "#cbe9ff" }}>
         {footer.flatMap((item, index) => [
           index > 0 ? (
-            <div key={`sep-${index}`} style={{ display: "flex", color: "#6e6e78" }}>
+            <div key={`sep-${index}`} style={{ display: "flex", color: "#63b3ff" }}>
               ·
             </div>
           ) : null,

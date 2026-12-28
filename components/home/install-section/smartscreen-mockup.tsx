@@ -1,5 +1,5 @@
 function Marker({ n }: { n: number }) {
-  return <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary-strong font-mono text-[10px] font-bold text-white">{n}</span>;
+  return <span className="grid size-6 shrink-0 place-items-center rounded-full bg-flame text-sm font-bold text-background">{n}</span>;
 }
 
 /**
@@ -8,22 +8,17 @@ function Marker({ n }: { n: number }) {
  */
 export function SmartScreenMockup() {
   return (
-    <div className="mt-5 max-w-md overflow-hidden rounded-xl border border-border bg-background/80" aria-hidden>
-      <div className="border-b border-border bg-[#0b2a4a]/60 px-4 py-3">
-        <p className="text-sm font-semibold text-foreground">O Windows protegeu o computador</p>
-        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">O SmartScreen impediu a execução de um aplicativo não reconhecido…</p>
-        <p className="mt-2 flex items-center gap-2 text-xs">
-          <Marker n={1} />
-          <span className="font-semibold text-foreground underline underline-offset-4">Mais informações</span>
-        </p>
-      </div>
-      <div className="flex flex-wrap items-center justify-end gap-2 px-3 py-3 sm:px-4">
-        <span className="flex items-center gap-2">
-          <Marker n={2} />
-          <span className="rounded-md border border-primary/60 bg-primary/15 px-2.5 py-1.5 text-[11px] font-semibold whitespace-nowrap text-foreground">Executar assim mesmo</span>
-        </span>
-        <span className="rounded-md border border-border px-2.5 py-1.5 text-[11px] whitespace-nowrap text-muted-foreground">Não executar</span>
-      </div>
+    <div className="mt-6 max-w-md rounded-2xl bg-[#103a66] p-5" aria-hidden>
+      <p className="font-semibold">O Windows protegeu o computador</p>
+      <p className="mt-3 flex items-center gap-2.5 text-[0.9375rem]">
+        <Marker n={1} />
+        <span className="underline underline-offset-4">Mais informações</span>
+      </p>
+      <p className="mt-5 flex flex-wrap items-center justify-end gap-2.5 text-sm font-semibold">
+        <Marker n={2} />
+        <span className="border-2 border-white px-3 py-1.5">Executar assim mesmo</span>
+        <span className="bg-white/15 px-3 py-2 text-white/80">Não executar</span>
+      </p>
     </div>
   );
 }
