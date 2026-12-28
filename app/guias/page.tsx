@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
-import { GuideCard } from "@/components/guides/guide-card";
-import { SectionBackground } from "@/components/home/section-background";
+import { GuideRow } from "@/components/guides/guide-row";
+import { PageCta } from "@/components/layout/page-cta";
+import { PageHero } from "@/components/layout/page-hero";
 import { JsonLd } from "@/components/seo/json-ld";
 import { Container } from "@/components/ui/container";
 
@@ -34,26 +35,17 @@ export default function GuidesIndexPage() {
   return (
     <>
       <JsonLd data={jsonLd} />
-      <section aria-labelledby="guides-index-title" className="relative overflow-hidden border-b border-border">
-        <SectionBackground variant="aurora" />
-        <Container className="relative py-14 sm:py-20">
-          <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-primary uppercase">Guias</p>
-          <h1 id="guides-index-title" className="mt-4 max-w-3xl text-[clamp(2rem,5.6vw,3rem)] leading-[1.08] font-bold tracking-[-0.035em] text-balance text-foreground">
-            {TITLE}
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">{DESCRIPTION}</p>
-        </Container>
-      </section>
-
-      <Container className="py-12 sm:py-16">
-        <ul className="grid gap-4 md:grid-cols-3">
+      <PageHero id="guides-index-title" title={TITLE} text={DESCRIPTION} />
+      <Container className="pb-24 sm:pb-32">
+        <ul className="divide-y divide-border border-y border-border">
           {GUIDES.map((guide) => (
             <li key={guide.slug}>
-              <GuideCard guide={guide} headingLevel="h2" />
+              <GuideRow guide={guide} headingLevel="h2" />
             </li>
           ))}
         </ul>
       </Container>
+      <PageCta title="Faça tudo isso com um app" text="Os ajustes dos guias, com botão de desfazer. Grátis para Windows 11 e 10." />
     </>
   );
 }

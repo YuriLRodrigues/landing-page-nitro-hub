@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc --noEmit",
+    "preview": "node scripts/preview.mjs",
     "format": "prettier --write ."
   },
   "dependencies": {

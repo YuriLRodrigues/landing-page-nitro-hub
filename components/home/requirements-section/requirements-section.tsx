@@ -1,28 +1,28 @@
-import { SectionHeading } from "@/components/home/section-heading";
 import { Container } from "@/components/ui/container";
+import { SectionTitle } from "@/components/ui/section-title";
 
 const REQUIRED = [
   { label: "Sistema", value: "Windows 10 ou 11, de 64 bits" },
-  { label: "Permissão", value: "Administrador — o app pede ao abrir" },
+  { label: "Permissão", value: "Administrador. O app pede ao abrir" },
   { label: ".NET", value: "Não precisa instalar: já vem dentro do app" },
 ];
 
 const OPTIONAL = [
-  { label: "Temperatura da CPU", value: "Driver PawnIO (o app oferece instalar)" },
+  { label: "Temperatura da CPU", value: "Driver gratuito PawnIO. O app oferece instalar" },
   { label: "Overclock da GPU", value: "Placa NVIDIA, de mesa ou de notebook" },
-  { label: "Benchmark de ray tracing", value: "RTX 20 ou mais nova, Radeon RX 6000 ou mais nova, ou Intel Arc" },
+  { label: "Benchmark de ray tracing", value: "RTX 20, Radeon RX 6000 ou mais novas, ou Intel Arc" },
   { label: "Modos térmicos", value: "Notebooks Dell e Alienware" },
 ];
 
 function SpecList({ title, items }: { title: string; items: { label: string; value: string }[] }) {
   return (
-    <div className="rounded-2xl border border-border bg-card/60 p-5 sm:p-6">
-      <h3 className="font-mono text-[11px] font-semibold tracking-[0.2em] text-primary-soft uppercase">{title}</h3>
-      <dl className="mt-4 divide-y divide-border">
+    <div>
+      <h3 className="text-lg font-bold">{title}</h3>
+      <dl className="mt-3">
         {items.map(({ label, value }) => (
-          <div key={label} className="grid gap-1 py-3 sm:grid-cols-[11rem_1fr] sm:gap-4">
-            <dt className="text-sm font-semibold text-foreground">{label}</dt>
-            <dd className="text-sm leading-relaxed text-muted-foreground">{value}</dd>
+          <div key={label} className="grid gap-x-6 gap-y-1 border-t border-border py-4 sm:grid-cols-[12rem_minmax(0,1fr)]">
+            <dt className="font-semibold">{label}</dt>
+            <dd className="leading-relaxed text-muted-foreground">{value}</dd>
           </div>
         ))}
       </dl>
@@ -32,15 +32,14 @@ function SpecList({ title, items }: { title: string; items: { label: string; val
 
 export function RequirementsSection() {
   return (
-    <section aria-labelledby="requirements-title" className="border-b border-border py-20 sm:py-24">
+    <section aria-labelledby="requirements-title" className="border-t border-border py-20 sm:py-28">
       <Container>
-        <SectionHeading
+        <SectionTitle
           id="requirements-title"
-          kicker="Requisitos"
-          title="O que você precisa"
-          description="O básico roda em qualquer PC com Windows 10 ou 11 de 64 bits. Alguns recursos dependem do hardware."
+          title="Roda no seu PC?"
+          description="Se ele tem Windows 10 ou 11 de 64 bits, roda, com placa NVIDIA, AMD ou Intel. Só alguns recursos dependem do hardware."
         />
-        <div className="mt-12 grid gap-4 lg:grid-cols-2">
+        <div className="mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-2">
           <SpecList title="Para usar" items={REQUIRED} />
           <SpecList title="Para alguns recursos" items={OPTIONAL} />
         </div>

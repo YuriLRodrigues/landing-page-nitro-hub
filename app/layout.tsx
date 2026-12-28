@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Geist, Geist_Mono, Oswald } from "next/font/google";
+import { Archivo, Oswald } from "next/font/google";
 import type { ReactNode } from "react";
 
 import { SiteFooter } from "@/components/layout/site-footer";
@@ -12,10 +12,8 @@ import { getSiteUrl } from "@/lib/site-url";
 
 import "./globals.css";
 
-/** Mesmas fontes do portfólio: Geist (texto), Geist Mono (rótulos e números), Archivo 900 (títulos grandes), Oswald (marca). */
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"], display: "swap" });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], display: "swap" });
-const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], weight: "900", display: "swap" });
+/** Archivo com o eixo de largura (62% a 125%): uma família só para títulos, texto e dados. Oswald fica só na marca. */
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"], display: "swap" });
 const oswald = Oswald({ variable: "--font-oswald", subsets: ["latin"], weight: "600", display: "swap" });
 
 /**
@@ -72,23 +70,20 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050506",
+  themeColor: "#08080f",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} ${oswald.variable} h-full antialiased`}>
+    <html lang="pt-BR" className={`${archivo.variable} ${oswald.variable} h-full antialiased`}>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CSP} />
-        <noscript>
-          <style>{".reveal{opacity:1!important;transform:none!important}"}</style>
-        </noscript>
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <a
           href="#conteudo"
-          className="sr-only rounded-md bg-primary-strong px-4 py-2 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60]"
+          className="sr-only rounded-full bg-primary-strong px-5 py-2.5 text-sm font-semibold text-white focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-5 focus:py-2.5"
         >
           Pular para o conteúdo
         </a>

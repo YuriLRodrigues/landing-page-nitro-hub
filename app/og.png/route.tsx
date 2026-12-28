@@ -5,9 +5,9 @@ export const dynamic = "force-static";
 
 export function GET() {
   return renderOgImage({
-    title: "Mais desempenho no seu PC, num app só.",
-    subtitle: "Overlay de FPS, Modo jogo, otimizações com desfazer, sensores e overclock. Grátis para Windows 11 e 10.",
-    footer: ["144 FPS", "GPU 64 °C", "CPU 71 °C"],
-    titleSize: 72,
+    title: "Cada frame conta.",
+    subtitle: "Veja o FPS e as temperaturas no jogo, ache o que está travando e prepare o PC para jogar com um clique.",
+    footer: ["App grátis", "Windows 11 e 10", "em português"],
+    titleSize: 104,
   });
 }

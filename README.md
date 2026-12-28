@@ -3,7 +3,7 @@
 Página de apresentação do [NITRO HUB](https://github.com/YuriLRodrigues/nitro-hub), app gratuito para Windows 10 e 11 com overlay de FPS,
 sensores, Modo jogo, overclock com áreas de risco e otimizações do Windows com botão de desfazer.
 
-Página inicial e guias (`/guias`), em português, 100% estáticos (gerados no build), sem analytics e sem bibliotecas de animação.
+Página inicial, recursos (`/recursos`) e guias (`/guias`), em português, 100% estáticos (gerados no build), sem analytics e sem bibliotecas de animação.
 No ar em <https://yurilrodrigues.github.io/landing-page-nitro-hub/>, publicada pelo GitHub Pages.
 
 ## Stack
@@ -13,7 +13,8 @@ Mesma base do portfólio ([yurilrodrigues.github.io/portfolio-v3](https://yurilr
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**
 - **Tailwind CSS v4** (via `@tailwindcss/postcss`), `cn()` com `clsx` + `tailwind-merge`, variantes com `class-variance-authority`
 - Ícones: `lucide-react`
-- Fontes (`next/font`): Geist, Geist Mono, Archivo 900 (títulos grandes) e Oswald (marca)
+- Fontes (`next/font`): Archivo variável com o eixo de largura (títulos expandidos, texto normal, dados estreitos) e Oswald (marca). Código usa
+  a fonte do sistema
 - ESLint 9 (flat config: `core-web-vitals` + `typescript` do Next, Prettier e ordem de imports) e Prettier com o plugin do Tailwind
 - **pnpm 9.15.0** (campo `packageManager`)
 
@@ -28,13 +29,14 @@ pnpm dev
 
 Abra <http://localhost:3000>.
 
-| Script           | O que faz                                                          |
-| ---------------- | ------------------------------------------------------------------ |
-| `pnpm dev`       | servidor de desenvolvimento                                        |
-| `pnpm build`     | gera o site estático em `out/` (o mesmo que o GitHub Actions roda) |
-| `pnpm lint`      | ESLint (`pnpm lint:fix` corrige)                                   |
-| `pnpm typecheck` | checagem de tipos do TypeScript                                    |
-| `pnpm format`    | formata tudo com o Prettier                                        |
+| Script           | O que faz                                                               |
+| ---------------- | ----------------------------------------------------------------------- |
+| `pnpm dev`       | servidor de desenvolvimento                                             |
+| `pnpm build`     | gera o site estático em `out/` (o mesmo que o GitHub Actions roda)      |
+| `pnpm preview`   | serve a pasta `out/` em <http://127.0.0.1:3021>, com o prefixo do build |
+| `pnpm lint`      | ESLint (`pnpm lint:fix` corrige)                                        |
+| `pnpm typecheck` | checagem de tipos do TypeScript                                         |
+| `pnpm format`    | formata tudo com o Prettier                                             |
 
 ## Onde mudar o quê
 
@@ -43,7 +45,10 @@ Abra <http://localhost:3000>.
 | Links (download, releases, repositório, autor) | `lib/links.ts`                                       |
 | Título, descrição e palavras-chave (SEO)       | `lib/site.ts`                                        |
 | Guias (`/guias/...`)                           | `lib/guides.ts`                                      |
-| Recursos (textos de cada grupo)                | `components/home/features-section/features-data.ts`  |
+| Recursos (textos e páginas)                    | `lib/features.ts`                                    |
+| Recursos que a página inicial destaca          | `components/home/goals-section/goals-section.tsx`    |
+| O que o app faz e não faz (segurança)          | `components/home/safety-section/safety-section.tsx`  |
+| Medidor de FPS do topo                         | `components/burner/`                                 |
 | Perguntas frequentes                           | `components/home/faq-section/faq-data.ts`            |
 | Cores (cor "Nitro" #7C6CFF, fundos, selos)     | `app/globals.css`                                    |
 | Fontes e metadados                             | `app/layout.tsx`                                     |
@@ -52,9 +57,20 @@ Abra <http://localhost:3000>.
 
 - O botão de download aponta para `releases/latest/download/NitroHub-Setup.exe`, então **não precisa mudar a cada versão**,
   desde que a release `latest` continue com esse nome de arquivo.
-- Os textos vêm do `README.md` e do `NOVIDADES.md` do app. Ao lançar um recurso novo, acrescente-o em `lib/features.ts` (com `isNew: true`): a página /recursos/[slug], o menu Recursos, a página inicial, o rodapé e o sitemap saem dali.
-- Não há capturas de tela: as "telas" são ilustrações em HTML/CSS (`components/home/**/mockups`, overlay do topo em
-  `components/home/hero-section`). Os números nelas são de exemplo.
+- Os textos vêm do `README.md` e do `NOVIDADES.md` do app. Ao lançar um recurso novo, acrescente-o em `lib/features.ts` (com `isNew: true`): a página /recursos/[slug], a página /recursos, o menu Recursos e o sitemap saem dali.
+- Não há capturas de tela: as "telas" são ilustrações em HTML/CSS (`components/mockups` e as demonstrações em
+  `components/home/goals-section`). Os números nelas são de exemplo, e a legenda de cada uma diz isso.
+
+## O conceito: queima limpa
+
+O anel do topo é um queimador de verdade: **cada chama é um frame que o navegador do visitante acabou de desenhar**, medido pelo
+`requestAnimationFrame` (`components/burner/frame-meter.ts`). Azul é o frame que saiu no tempo; amarelo, o que atrasou. É a mesma
+ideia do app (FPS, frametime e 1% low), sem prometer ganho nenhum.
+
+- As cores vêm da chama: azul na base, violeta "Nitro" na ponta. Amarelo e vermelho ficam só para engasgo, risco e cuidado.
+- O desenho é WebGL escrito à mão, com canvas 2D de reserva e um SVG parado antes do JavaScript. Ele para fora da tela e com a aba
+  escondida, e baixa a resolução em PC lento.
+- Com "reduzir movimento" ligado no sistema, o medidor mede por um instante e mostra o anel parado.
 
 ## Publicar no GitHub Pages
 
@@ -72,7 +88,8 @@ O site é estático (`output: "export"` em `next.config.ts`): o build gera a pas
 5. **Domínio próprio (opcional)**: em _Settings › Pages › Custom domain_. O workflow já pega o endereço e o prefixo certos
    do Pages, sem mudar nada no código.
 
-Para ver o build no seu PC, sirva a pasta `out/` (ex.: `pnpm dlx serve out`) depois de um `pnpm build` sem o prefixo.
+Para ver o build no seu PC, rode `pnpm build` e depois `pnpm preview`. Para conferir com o mesmo prefixo do Pages, defina
+`NEXT_PUBLIC_BASE_PATH=/landing-page-nitro-hub` antes do build: o `preview` descobre o prefixo sozinho.
 
 ## Aparecer no Google
 

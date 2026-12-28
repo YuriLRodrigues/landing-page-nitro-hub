@@ -1,11 +1,10 @@
 import { FaqSection } from "@/components/home/faq-section";
 import { FAQ } from "@/components/home/faq-section/faq-data";
-import { FeaturesSection } from "@/components/home/features-section";
 import { FinalCtaSection } from "@/components/home/final-cta-section";
+import { GoalsSection } from "@/components/home/goals-section";
 import { GuidesSection } from "@/components/home/guides-section";
 import { HeroSection } from "@/components/home/hero-section";
 import { InstallSection } from "@/components/home/install-section";
-import { PurposeSection } from "@/components/home/purpose-section";
 import { RequirementsSection } from "@/components/home/requirements-section";
 import { SafetySection } from "@/components/home/safety-section";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -71,8 +70,7 @@ export default function Home() {
     <>
       <JsonLd data={homeJsonLd()} />
       <HeroSection />
-      <PurposeSection />
-      <FeaturesSection />
+      <GoalsSection />
       <SafetySection />
       <InstallSection />
       <RequirementsSection />

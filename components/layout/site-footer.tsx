@@ -8,7 +8,7 @@ import { GUIDES } from "@/lib/guides";
 import { AUTHOR, LINKS } from "@/lib/links";
 import { ArrowUpRight } from "lucide-react";
 
-const linkClassName = "inline-flex items-center gap-1 rounded-sm text-sm text-muted-foreground transition-colors hover:text-foreground";
+const linkClassName = "inline-flex items-center gap-1 rounded-sm py-1 text-[0.9375rem] text-muted-foreground transition-colors hover:text-foreground";
 
 const external = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -16,10 +16,8 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="relative mt-auto border-t border-border bg-gradient-to-b from-background to-card/40">
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" aria-hidden />
-
-      <Container className="py-12 sm:py-14">
+    <footer className="mt-auto border-t border-border">
+      <Container className="py-14 sm:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
             <div className="flex items-center gap-2.5">
@@ -31,23 +29,19 @@ export function SiteFooter() {
             </p>
             <p className="mt-5 text-sm text-foreground">
               Desenvolvido por{" "}
-              <a
-                href={LINKS.authorGithub}
-                {...external}
-                className="rounded-sm font-semibold text-primary underline decoration-primary/40 underline-offset-4 hover:decoration-primary"
-              >
+              <a href={LINKS.authorGithub} {...external} className="rounded-sm font-semibold underline decoration-flame/50 underline-offset-4 hover:decoration-flame">
                 {AUTHOR}
               </a>
             </p>
-            <a href={LINKS.portfolio} {...external} className="group mt-2 inline-flex items-center gap-1 rounded-sm text-sm font-medium text-foreground hover:text-primary">
+            <a href={LINKS.portfolio} {...external} className="group mt-1 inline-flex items-center gap-1 rounded-sm py-1 text-sm font-medium text-foreground hover:text-flame-core">
               Conheça meu portfólio
               <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
             </a>
           </div>
 
           <nav aria-label="Baixar e código">
-            <p className="font-mono text-[10px] font-semibold tracking-[0.22em] text-primary uppercase">Baixar</p>
-            <ul className="mt-4 space-y-2.5">
+            <p className="text-sm font-semibold text-foreground">Baixar</p>
+            <ul className="mt-4 space-y-1.5">
               <li>
                 <a href={LINKS.download} className={linkClassName}>
                   Instalador mais recente
@@ -67,17 +61,17 @@ export function SiteFooter() {
           </nav>
 
           <nav aria-label="Recursos">
-            <p className="font-mono text-[10px] font-semibold tracking-[0.22em] text-primary uppercase">Recursos</p>
-            <ul className="mt-4 space-y-2.5">
+            <p className="text-sm font-semibold text-foreground">Recursos</p>
+            <ul className="mt-4 space-y-1.5">
               {FEATURES.filter((f) => ["modo-jogo", "overlay-de-fps", "otimizacao-do-windows", "limpeza", "overclock"].includes(f.slug)).map(({ slug, title }) => (
                 <li key={slug}>
-                  <Link href={`/recursos/${slug}`} className={linkClassName}>
+                  <Link href={`/recursos/${slug}`} prefetch={false} className={linkClassName}>
                     {title}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/recursos" className={linkClassName}>
+                <Link href="/recursos" prefetch={false} className={linkClassName}>
                   Todos os recursos
                 </Link>
               </li>
@@ -85,11 +79,11 @@ export function SiteFooter() {
           </nav>
 
           <nav aria-label="Guias">
-            <p className="font-mono text-[10px] font-semibold tracking-[0.22em] text-primary uppercase">Guias</p>
-            <ul className="mt-4 space-y-2.5">
+            <p className="text-sm font-semibold text-foreground">Guias</p>
+            <ul className="mt-4 space-y-1.5">
               {GUIDES.map(({ slug, shortTitle }) => (
                 <li key={slug}>
-                  <Link href={`/guias/${slug}`} className={linkClassName}>
+                  <Link href={`/guias/${slug}`} prefetch={false} className={linkClassName}>
                     {shortTitle}
                   </Link>
                 </li>
@@ -98,8 +92,8 @@ export function SiteFooter() {
           </nav>
 
           <nav aria-label="Autor">
-            <p className="font-mono text-[10px] font-semibold tracking-[0.22em] text-primary uppercase">Autor</p>
-            <ul className="mt-4 space-y-2.5">
+            <p className="text-sm font-semibold text-foreground">Autor</p>
+            <ul className="mt-4 space-y-1.5">
               <li>
                 <a href={LINKS.authorGithub} {...external} className={linkClassName}>
                   GitHub de {AUTHOR}
@@ -114,7 +108,7 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 font-mono text-[11px] leading-relaxed text-muted-foreground sm:flex-row sm:items-start sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground sm:flex-row sm:items-start sm:justify-between">
           <p>
             © {year} NITRO HUB · {AUTHOR}. Baseado no{" "}
             <a href={LINKS.resetExplode} {...external} className="rounded-sm text-foreground/85 underline decoration-foreground/30 underline-offset-4 hover:decoration-foreground">

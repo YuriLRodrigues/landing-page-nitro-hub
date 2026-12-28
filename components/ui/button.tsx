@@ -1,20 +1,20 @@
 import { cva, type VariantProps } from "class-variance-authority";
 
-/** Mesmo desenho dos botões do portfólio: mono, caixa alta, cor de destaque com brilho. Usado em links (`<a>`). */
+/** Botões em pílula, como a barra do app. Usado em links (`<a>`) e botões. */
 export const buttonVariants = cva(
-  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border font-mono font-bold tracking-wider whitespace-nowrap uppercase transition-[background-color,border-color,color,box-shadow,transform] duration-200 select-none active:translate-y-px [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-full border font-bold whitespace-nowrap font-stretch-semi-expanded transition-[background-color,border-color,color,box-shadow,transform] duration-200 select-none active:translate-y-px [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
+        /** A luz azul embaixo é a chama-piloto: acende mais ao passar o ponteiro. */
         primary:
-          "border-transparent bg-primary-strong text-white shadow-[0_0_28px_color-mix(in_oklch,var(--color-primary)_38%,transparent)] hover:bg-primary-strong/85 hover:shadow-[0_0_40px_color-mix(in_oklch,var(--color-primary)_55%,transparent)]",
-        outline: "border-primary/35 bg-background/50 text-foreground hover:border-primary/60 hover:bg-primary/10",
-        ghost: "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
+          "border-white/15 bg-primary-strong text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_10px_32px_-10px_var(--flame)] hover:bg-[#6d5dfa] hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.35),0_12px_44px_-6px_var(--flame)]",
+        outline: "border-foreground/20 bg-background/60 text-foreground hover:border-flame/60 hover:bg-flame/10",
       },
       size: {
-        sm: "h-9 px-3 text-[11px] [&_svg]:size-3.5",
-        md: "h-10 px-4 text-xs [&_svg]:size-4",
-        lg: "h-12 px-6 text-xs sm:text-[13px] [&_svg]:size-4",
+        sm: "h-10 px-4 text-sm [&_svg]:size-4",
+        md: "h-11 px-5 text-sm [&_svg]:size-4",
+        lg: "h-14 px-7 text-base [&_svg]:size-5",
       },
     },
     defaultVariants: {
