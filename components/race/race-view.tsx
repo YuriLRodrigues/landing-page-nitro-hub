@@ -25,8 +25,8 @@ const MAX_PIXELS = 1_100_000;
 type SharedRace = { canvas: HTMLCanvasElement; race: RaceRenderer };
 let shared: Promise<SharedRace | null> | null = null;
 
-/** Uma pista só para a página inteira: compilada uma vez, longe da tela, e levada para a cena que estiver à vista. */
-function loadRace() {
+/** Uma pista só para a página inteira: compilada uma vez, longe da tela, e levada para a cena que estiver à vista. A abertura espera por ela para não compilar junto. */
+export function loadRace() {
   shared ??= import("./race-renderer")
     .then(async ({ createRace }) => {
       const canvas = document.createElement("canvas");

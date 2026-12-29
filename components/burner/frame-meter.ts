@@ -5,6 +5,8 @@ const WINDOW_MS = 5000;
 const WINDOW = 1500;
 /** Engasgo: um frame bem mais lento que o típico. A chama dele fica acesa por mais tempo, para dar para ver. */
 const LATE_RATIO = 2.5;
+/** Num monitor de 240 Hz, um frame de 10 ms ainda é liso: o típico conta como 120 FPS, no mínimo. */
+export const SMOOTH_MS = 1000 / 120;
 const LATE_HOLD_MS = 4000;
 /** Pausa maior que isso é aba trocada ou PC dormindo, não um engasgo. */
 const MAX_DELTA_MS = 1000;
@@ -48,7 +50,7 @@ export class FrameMeter {
       return 0;
     }
     this.slots[this.head] = delta;
-    this.heldUntil[this.head] = delta > this.typical * LATE_RATIO ? now + LATE_HOLD_MS : 0;
+    this.heldUntil[this.head] = delta > Math.max(this.typical, SMOOTH_MS) * LATE_RATIO ? now + LATE_HOLD_MS : 0;
     let steps = 0;
     do {
       this.head = (this.head + 1) % SLOTS;
