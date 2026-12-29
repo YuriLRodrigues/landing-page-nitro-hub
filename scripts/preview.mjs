@@ -21,6 +21,8 @@ const TYPES = {
   ".webmanifest": "application/manifest+json; charset=utf-8",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".webp": "image/webp",
+  ".avif": "image/avif",
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
 };
@@ -60,7 +62,12 @@ createServer(async (req, res) => {
   if (!body || !file) {
     status = 404;
     file = join(root, "404.html");
-    body = await readFile(file);
+    body = await readFile(file).catch(() => null);
+  }
+  if (!body) {
+    // No meio de um build a pasta some por instantes: avisa e continua de pé.
+    res.writeHead(503, { "retry-after": "5", "content-type": "text/plain; charset=utf-8" }).end("Gerando o site. Atualize em alguns segundos.");
+    return;
   }
 
   const type = extname(file);

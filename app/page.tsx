@@ -1,12 +1,18 @@
+import { BottleneckSection } from "@/components/home/bottleneck-section";
+import { EverythingSection } from "@/components/home/everything-section";
 import { FaqSection } from "@/components/home/faq-section";
 import { FAQ } from "@/components/home/faq-section/faq-data";
 import { FinalCtaSection } from "@/components/home/final-cta-section";
-import { GoalsSection } from "@/components/home/goals-section";
+import { GameModeSection } from "@/components/home/game-mode-section";
 import { GuidesSection } from "@/components/home/guides-section";
 import { HeroSection } from "@/components/home/hero-section";
 import { InstallSection } from "@/components/home/install-section";
-import { RequirementsSection } from "@/components/home/requirements-section";
+import { OverclockSection } from "@/components/home/overclock-section";
+import { OverlaySection } from "@/components/home/overlay-section";
+import { PhoneSection } from "@/components/home/phone-section";
 import { SafetySection } from "@/components/home/safety-section";
+import { XraySection } from "@/components/home/xray-section";
+import { PageHud } from "@/components/hud/page-hud";
 import { JsonLd } from "@/components/seo/json-ld";
 
 import { FEATURES } from "@/lib/features";
@@ -65,18 +71,27 @@ function homeJsonLd() {
   };
 }
 
+/** Onde o overlay da página sai da frente no celular: cenas com painel embaixo e o rodapé. */
+const HUD_AVOIDS = ["#desempenho", "#overclock", "footer", "[aria-labelledby=cta-title]"];
+
 export default function Home() {
   return (
     <>
       <JsonLd data={homeJsonLd()} />
       <HeroSection />
-      <GoalsSection />
+      <OverlaySection />
+      <BottleneckSection />
+      <GameModeSection />
+      <XraySection />
+      <PhoneSection />
+      <OverclockSection />
+      <EverythingSection />
       <SafetySection />
       <InstallSection />
-      <RequirementsSection />
       <GuidesSection />
       <FaqSection />
       <FinalCtaSection />
+      <PageHud after="recursos" avoid={HUD_AVOIDS} />
     </>
   );
 }

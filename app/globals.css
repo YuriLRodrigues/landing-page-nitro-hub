@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/*
+ * Cenas presas à rolagem: só com JavaScript e sem "reduzir movimento". Sem isso, cada seção usa a composição final, parada e
+ * com altura normal.
+ */
+@custom-variant scene {
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -22,6 +32,9 @@
   --font-wordmark: var(--font-oswald), var(--font-archivo), system-ui, sans-serif;
   /* O público usa Windows: Cascadia e Consolas já estão no PC, então o código não baixa fonte nenhuma. */
   --font-mono: "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.22, 1, 0.36, 1);
 
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
@@ -46,6 +59,8 @@
   /* Fundo dos botões: texto branco com contraste de 5,4:1 */
   --primary-strong: #6150f0;
   --primary-foreground: #ffffff;
+  /* Cor da barra do topo: muda com a seção (components/motion/smooth-scroll.tsx). */
+  --accent: var(--primary-strong);
   /* Destaque claro para texto pequeno sobre fundos escuros */
   --primary-soft: #b7aeff;
   --flame: #63b3ff;
@@ -85,6 +100,12 @@
     outline-offset: 3px;
   }
 
+  /* Com o Lenis ligado (só com mouse), quem amacia a rolagem é ele. */
+  html.lenis {
+    height: auto;
+    scroll-behavior: auto;
+  }
+
   summary {
     list-style: none;
   }
@@ -116,12 +137,33 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Vidro escuro: superfície dos painéis e das telas ilustradas. */
+/*
+ * Vidro escuro, em camadas: a borda pega a luz em cima à esquerda e a chama embaixo à direita, um brilho interno acompanha o
+ * canto claro e a sombra solta a peça do fundo.
+ */
 @utility glass {
-  border: 1px solid var(--border);
-  background-color: var(--card);
-  background-image: linear-gradient(165deg, rgb(160 170 255 / 9%), rgb(160 170 255 / 2%) 42%, transparent);
-  box-shadow: inset 0 1px 0 rgb(220 225 255 / 9%);
+  border: 1px solid transparent;
+  background:
+    radial-gradient(120% 90% at 12% 0%, rgb(170 180 255 / 13%), transparent 58%) padding-box,
+    linear-gradient(var(--card), color-mix(in oklch, var(--card) 88%, #000)) padding-box,
+    linear-gradient(150deg, rgb(230 235 255 / 46%), rgb(150 160 255 / 12%) 30%, rgb(150 160 255 / 8%) 68%, rgb(99 179 255 / 42%)) border-box;
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 10%),
+    inset 0 -24px 40px -34px var(--flame),
+    0 2px 4px rgb(0 0 0 / 30%),
+    0 34px 70px -34px #000;
+}
+/* O mesmo vidro, transparente, para o que fica por cima de imagem ou de cena. */
+@utility glass-clear {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(rgb(10 10 22 / 72%), rgb(10 10 22 / 72%)) padding-box,
+    linear-gradient(150deg, rgb(230 235 255 / 60%), rgb(150 160 255 / 14%) 32%, rgb(150 160 255 / 10%) 66%, rgb(99 179 255 / 55%)) border-box;
+  background-origin: border-box;
+  backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 14%),
+    0 24px 60px -24px #000;
 }
 
 /* A primeira palavra-imagem da página abre de estreita a expandida, como o gás saindo da garrafa. Cada linha tem altura fixa. */
@@ -146,6 +188,119 @@
   }
 }
 
+/* Veredito do gargalo: a palavra assenta de estreita a expandida. */
+@keyframes settle {
+  from {
+    font-stretch: 75%;
+    opacity: 0;
+    transform: translateY(0.25em);
+  }
+}
+
+/* Tela do celular: a linha corre, as barras oscilam, o alerta entra de tempos em tempos. */
+@keyframes phone-trace {
+  to {
+    transform: translateX(-260px);
+  }
+}
+@keyframes phone-bar {
+  50% {
+    transform: scaleX(0.86);
+  }
+}
+@keyframes phone-alert {
+  0%,
+  38% {
+    transform: translateY(130px);
+  }
+  46%,
+  92% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(130px);
+  }
+}
+/* Peça do código de conexão virando, como em painel de aeroporto. */
+@keyframes flap {
+  from {
+    opacity: 0;
+    transform: rotateX(-90deg);
+  }
+}
+@keyframes shake {
+  20%,
+  60% {
+    rotate: -9deg;
+  }
+  40%,
+  80% {
+    rotate: 9deg;
+  }
+}
+@keyframes beat {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* Instalação: o download enche e o cursor faz os dois cliques do SmartScreen. */
+@keyframes fill {
+  from {
+    transform: scaleX(0.04);
+  }
+}
+@keyframes two-clicks {
+  0% {
+    left: 82%;
+    top: 20%;
+  }
+  22%,
+  34% {
+    left: 26%;
+    top: 47%;
+    scale: 1;
+  }
+  28% {
+    left: 26%;
+    top: 47%;
+    scale: 0.78;
+  }
+  62%,
+  100% {
+    left: 58%;
+    top: 84%;
+    scale: 1;
+  }
+  70% {
+    left: 58%;
+    top: 84%;
+    scale: 0.78;
+  }
+}
+
+/* Título de seção: sobe por trás de uma linha invisível, junto com a rolagem. */
+@keyframes unveil {
+  from {
+    clip-path: inset(-10% -5% 100% -5%);
+    transform: translateY(0.7em);
+  }
+  to {
+    clip-path: inset(-10% -5% -25% -5%);
+    transform: none;
+  }
+}
+
+/* Tela do app: deitada ao chegar, de frente quando ocupa a página. */
+@keyframes grow-in {
+  from {
+    transform: rotateX(28deg) scale(0.72);
+  }
+  to {
+    transform: none;
+  }
+}
+
 /* Entrada ao rolar, sem JavaScript: onde o navegador não tem animação por rolagem, o conteúdo já nasce no lugar. */
 @keyframes rise {
   from {
@@ -166,6 +321,47 @@
     animation: pressurize 1s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
+  .animate-settle {
+    animation: settle 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animate-phone-trace {
+    animation: phone-trace 5s linear infinite;
+  }
+  .animate-phone-bar {
+    animation: phone-bar 3.4s ease-in-out infinite;
+  }
+  .animate-phone-alert {
+    animation: phone-alert 9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+  .animate-flap {
+    animation: flap 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-beat {
+    animation: beat 1.6s ease-in-out infinite;
+  }
+  .animate-fill {
+    animation: fill 1.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .animate-two-clicks {
+    left: 58%;
+    top: 84%;
+    animation: two-clicks 2.6s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  /* Fogo dos motores da nave: o tamanho (--burn) muda a cada frame. */
+  .race-flame {
+    position: absolute;
+    top: 74%;
+    width: 13%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    scale: var(--burn, 1);
+    border-radius: 50%;
+    /* Até 4 cores: com mais, o Chrome compila outro programa na placa e trava uns 170 ms na primeira vez. */
+    background: radial-gradient(closest-side, #f2f9ff, rgb(140 205 255 / 85%) 28%, rgb(99 120 255 / 38%) 52%, transparent);
+    mix-blend-mode: screen;
+  }
+
   /* Alarga a palavra ao passar o ponteiro ou focar o link. */
   .widen {
     font-stretch: 100%;
@@ -178,8 +374,59 @@
   }
 }
 
+/* Pergunta que abre: a altura acompanha a resposta. Onde o navegador não sabe fazer isso, ela só abre. */
+@supports (interpolate-size: allow-keywords) {
+  .fold {
+    interpolate-size: allow-keywords;
+  }
+  .fold::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.3s,
+      content-visibility 0.42s allow-discrete;
+  }
+  .fold[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+
+/* Segurança: a janela do overlay se solta do jogo conforme a página rola, e um pouco mais com o ponteiro em cima. */
+@keyframes lift {
+  from {
+    transform: translateZ(0);
+  }
+}
+.layer-lift {
+  transform: translateZ(92px);
+  translate: 0 0 0;
+  transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.group\/tile:hover .layer-lift {
+  translate: 0 0 44px;
+}
+
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
+    .unveil {
+      animation: unveil cubic-bezier(0.33, 1, 0.68, 1) both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 32%;
+    }
+    .grow-in {
+      transform-origin: 50% 100%;
+      animation: grow-in cubic-bezier(0.33, 1, 0.68, 1) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 48%;
+    }
+    .layer-lift {
+      animation: lift cubic-bezier(0.33, 1, 0.68, 1) both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 55%;
+    }
     .reveal {
       animation: rise linear both;
       animation-timeline: view();

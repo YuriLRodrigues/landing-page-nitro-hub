@@ -1,0 +1,67 @@
+/* Mostras dos grupos em /recursos. Só `transform` e `opacity`, e só com a mostra na tela ([data-on], de on-screen.tsx). */
+/* `!important`: cada animação, inclusive a do gráfico de frametime, declara o próprio estado. */
+.art:not([data-on]) * {
+  animation-play-state: paused !important;
+}
+
+/* Duas cópias da mesma curva, lado a lado. */
+.flow {
+  animation: flow 16s linear infinite;
+}
+@keyframes flow {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* O ajuste sobe até o risco moderado e volta: tudo tem caminho de volta. */
+.handle {
+  animation: handle 7s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes handle {
+  0%,
+  12%,
+  100% {
+    transform: translateX(12%);
+  }
+  40%,
+  70% {
+    transform: translateX(50%);
+  }
+}
+
+.spike {
+  animation: spike 3.2s ease-out infinite;
+}
+@keyframes spike {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.6);
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+.type {
+  animation: type 7s steps(1) infinite;
+}
+@keyframes type {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow,
+  .handle,
+  .spike,
+  .type {
+    animation: none;
+  }
+  .handle {
+    transform: translateX(50%);
+  }
+}

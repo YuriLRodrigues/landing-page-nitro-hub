@@ -55,7 +55,7 @@ export function MobileMenu({ children }: { children: ReactNode }) {
         onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}
         className={cn(
           // absolute (e não fixed): o cabeçalho tem backdrop-filter, que vira o bloco de referência de filhos fixed
-          "absolute inset-x-0 top-full z-40 mt-2 max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain rounded-3xl glass p-3 shadow-[0_40px_90px_-20px_#000] transition-[opacity,transform,visibility] duration-200",
+          "absolute inset-x-0 top-full z-40 mt-2 max-h-[calc(100dvh-6.5rem)] overflow-y-auto overscroll-contain rounded-3xl p-3 shadow-[0_40px_90px_-20px_#000] glass transition-[opacity,transform,visibility] duration-200",
           open ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-2 opacity-0",
         )}
       >
