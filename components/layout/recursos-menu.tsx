@@ -63,7 +63,7 @@ export function RecursosMenu({ children }: { children: ReactNode }) {
         id={panelId}
         onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}
         className={cn(
-          "absolute inset-x-0 top-full z-50 mt-3 max-h-[calc(100dvh-7rem)] origin-top overflow-y-auto rounded-3xl glass p-5 shadow-[0_40px_90px_-30px_#000] transition-[opacity,transform,visibility] duration-200 ease-out lg:p-6",
+          "absolute inset-x-0 top-full z-50 mt-3 max-h-[calc(100dvh-7rem)] origin-top overflow-y-auto rounded-3xl p-5 shadow-[0_40px_90px_-30px_#000] glass transition-[opacity,transform,visibility] duration-200 ease-out lg:p-6",
           open ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-1 opacity-0",
         )}
       >

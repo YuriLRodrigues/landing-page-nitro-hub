@@ -90,7 +90,7 @@ export function GameScene() {
       <path d={lanes} fill="#dfe4ff" opacity="0.55" />
       <g strokeWidth="0.5" strokeLinecap="round">
         {streaks.map((d, i) => (
-          <path key={d} d={d} stroke={i % 3 === 0 ? "#ffcf8a" : "#8fb8ff"} opacity={0.35 + seeded(i) * 0.4} />
+          <path key={d} d={d} stroke={i % 3 === 0 ? "#ffcf8a" : "#8fb8ff"} opacity={(0.35 + seeded(i) * 0.4).toFixed(2)} />
         ))}
       </g>
 

@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   images: { unoptimized: true },
   experimental: {
     optimizePackageImports: ["lucide-react"],
+    /** O CSS vai dentro do HTML: a primeira visita pinta sem esperar outro arquivo. */
+    inlineCss: true,
   },
 };
 

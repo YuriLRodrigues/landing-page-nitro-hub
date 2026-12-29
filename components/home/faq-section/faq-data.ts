@@ -26,7 +26,7 @@ export const FAQ: FaqItem[] = [
   {
     question: "Como sei se o NITRO HUB que eu baixei é o oficial?",
     answer:
-      'Baixe só por este site ou pela [página oficial no GitHub](https://github.com/YuriLRodrigues/nitro-hub/releases). No PowerShell, rode `Get-FileHash .\\NitroHub-Setup.exe` na pasta do arquivo e compare com o SHA-256 da seção [Como instalar](/#download-oficial). O NITRO HUB **nunca** é enviado em .zip com senha ou por link no Discord, nunca pede login de nada e nunca pede para desativar o antivírus. Se alguém te mandou um "NITRO HUB" assim, é golpe.',
+      'Baixe só por este site ou pela [página oficial no GitHub](https://github.com/YuriLRodrigues/nitro-hub/releases). No PowerShell, rode `Get-FileHash .\\NitroHub-Setup.exe` na pasta do arquivo e compare com o SHA-256 das [notas da versão](https://github.com/YuriLRodrigues/nitro-hub/releases/latest). O NITRO HUB **nunca** é enviado em .zip com senha ou por link no Discord, nunca pede login de nada e nunca pede para desativar o antivírus. Se alguém te mandou um "NITRO HUB" assim, é golpe.',
   },
   {
     question: "Posso usar com jogos que têm anti-cheat?",

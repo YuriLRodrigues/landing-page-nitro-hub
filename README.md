@@ -3,7 +3,7 @@
 Página de apresentação do [NITRO HUB](https://github.com/YuriLRodrigues/nitro-hub), app gratuito para Windows 10 e 11 com overlay de FPS,
 sensores, Modo jogo, overclock com áreas de risco e otimizações do Windows com botão de desfazer.
 
-Página inicial, recursos (`/recursos`) e guias (`/guias`), em português, 100% estáticos (gerados no build), sem analytics e sem bibliotecas de animação.
+Página inicial, recursos (`/recursos`) e guias (`/guias`), em português, 100% estáticos (gerados no build) e sem analytics.
 No ar em <https://yurilrodrigues.github.io/landing-page-nitro-hub/>, publicada pelo GitHub Pages.
 
 ## Stack
@@ -12,6 +12,8 @@ Mesma base do portfólio ([yurilrodrigues.github.io/portfolio-v3](https://yurilr
 
 - **Next.js 16** (App Router) + **React 19** + **TypeScript**
 - **Tailwind CSS v4** (via `@tailwindcss/postcss`), `cn()` com `clsx` + `tailwind-merge`, variantes com `class-variance-authority`
+- Movimento: [GSAP](https://gsap.com) com ScrollTrigger (cenas ligadas à rolagem) e [Lenis](https://lenis.dev) (roda do mouse mais suave). O resto é CSS e
+  WebGL escrito à mão. O GSAP é gratuito também para uso comercial ([licença própria](https://gsap.com/standard-license)); o Lenis é MIT
 - Ícones: `lucide-react`
 - Fontes (`next/font`): Archivo variável com o eixo de largura (títulos expandidos, texto normal, dados estreitos) e Oswald (marca). Código usa
   a fonte do sistema
@@ -46,7 +48,13 @@ Abra <http://localhost:3000>.
 | Título, descrição e palavras-chave (SEO)       | `lib/site.ts`                                        |
 | Guias (`/guias/...`)                           | `lib/guides.ts`                                      |
 | Recursos (textos e páginas)                    | `lib/features.ts`                                    |
-| Recursos que a página inicial destaca          | `components/home/goals-section/goals-section.tsx`    |
+| Ordem das seções da página inicial             | `app/page.tsx`                                       |
+| Cena do overlay montado na rolagem             | `components/home/overlay-section/`                   |
+| Partidas de exemplo do detector de gargalo     | `components/home/bottleneck-section/matches.ts`      |
+| Etiquetas das peças do PC e check-up           | `components/home/xray-section/xray-section.tsx`      |
+| Overlay que acompanha a página                 | `components/hud/`                                    |
+| Cor da barra do topo em cada seção             | `components/motion/smooth-scroll.tsx`                |
+| Imagens (nave, pista, PC, celular, nitro)      | `assets/`                                            |
 | O que o app faz e não faz (segurança)          | `components/home/safety-section/safety-section.tsx`  |
 | Medidor de FPS do topo                         | `components/burner/`                                 |
 | Perguntas frequentes                           | `components/home/faq-section/faq-data.ts`            |
@@ -58,8 +66,11 @@ Abra <http://localhost:3000>.
 - O botão de download aponta para `releases/latest/download/NitroHub-Setup.exe`, então **não precisa mudar a cada versão**,
   desde que a release `latest` continue com esse nome de arquivo.
 - Os textos vêm do `README.md` e do `NOVIDADES.md` do app. Ao lançar um recurso novo, acrescente-o em `lib/features.ts` (com `isNew: true`): a página /recursos/[slug], a página /recursos, o menu Recursos e o sitemap saem dali.
-- Não há capturas de tela: as "telas" são ilustrações em HTML/CSS (`components/mockups` e as demonstrações em
-  `components/home/goals-section`). Os números nelas são de exemplo, e a legenda de cada uma diz isso.
+- As imagens de `assets/` são renders 3D feitos para esta página: nada de foto de banco, jogo ou marca de outros. As que terminam em `-p`
+  são as versões para celular. A exceção é `app-overlay.webp`, a tela real da página Overlay da próxima versão: troque a legenda em
+  `components/home/everything-section/everything-section.tsx` quando ela for publicada.
+- Os números das demonstrações são de exemplo, e a página diz isso ao lado de cada uma. O FPS, o frametime e o gráfico do overlay são da
+  própria página, medidos na hora.
 
 ## O conceito: queima limpa
 
@@ -68,9 +79,21 @@ O anel do topo é um queimador de verdade: **cada chama é um frame que o navega
 ideia do app (FPS, frametime e 1% low), sem prometer ganho nenhum.
 
 - As cores vêm da chama: azul na base, violeta "Nitro" na ponta. Amarelo e vermelho ficam só para engasgo, risco e cuidado.
+- Ao rolar, o anel se abre e vira o gráfico de frametime. No fim da página, a linha volta a ser anel, em volta do botão de baixar.
 - O desenho é WebGL escrito à mão, com canvas 2D de reserva e um SVG parado antes do JavaScript. Ele para fora da tela e com a aba
   escondida, e baixa a resolução em PC lento.
 - Com "reduzir movimento" ligado no sistema, o medidor mede por um instante e mostra o anel parado.
+
+## Movimento
+
+- **Cena presa:** a seção é alta, o palco fica parado com `position: sticky` e `useScene` (`components/motion/use-scene.ts`) entrega o quanto
+  já passou, de 0 a 1. Quem mede é o ScrollTrigger. São duas: overlay e PC por dentro. O Modo jogo rola solto e aperta JOGAR sozinho uma vez.
+- **Entrada simples** fica no CSS (`unveil`, `reveal` e `grow-in`, em `app/globals.css`), com `animation-timeline: view()`.
+- **Laço de animação** usa `useVisibleLoop`: só roda com o elemento na tela e a aba visível.
+- **A variante `scene:`** do Tailwind só vale com JavaScript e sem "reduzir movimento". Escreva primeiro a versão parada e completa, e deixe em
+  `scene:` o que depende da rolagem.
+- **O GSAP, o Lenis e o desenho da pista** são baixados depois de a página ficar pronta. O Lenis só entra com mouse; no toque a rolagem é a do
+  aparelho.
 
 ## Publicar no GitHub Pages
 

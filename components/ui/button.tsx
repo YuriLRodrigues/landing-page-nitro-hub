@@ -2,7 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 
 /** Botões em pílula, como a barra do app. Usado em links (`<a>`) e botões. */
 export const buttonVariants = cva(
-  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-full border font-bold whitespace-nowrap font-stretch-semi-expanded transition-[background-color,border-color,color,box-shadow,transform] duration-200 select-none active:translate-y-px [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "group/button inline-flex shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-full border font-bold whitespace-nowrap font-stretch-semi-expanded transition-[background-color,border-color,color,box-shadow,scale] duration-200 ease-ui select-none active:scale-[0.97] active:duration-100 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
